@@ -1,0 +1,890 @@
+Build 20261204131604TestEcasex: https://github.com/wled/WLED/archive/refs/tags/v16.0.1.zip, base environment nodemcuv2, hacks -
+Repo to build:
+https://github.com/wled/WLED/archive/refs/tags/v16.0.1.zip
+Environment to build:
+[env:custom_build]
+extends = env:nodemcuv2
+build_flags = ${env:nodemcuv2.build_flags} -D DATA_PINS=2
+Hacks to apply:
+$ npm install
+
+added 66 packages, and audited 67 packages in 1s
+
+14 packages are looking for funding
+  run `npm fund` for details
+
+4 vulnerabilities (3 moderate, 1 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+(exit code 0)
+$ pio run -e custom_build
+********************************************************************************
+If you like PlatformIO, please:
+- star it on GitHub > https://github.com/platformio/platformio-core
+- follow us on LinkedIn to stay up-to-date on the latest project news > https://www.linkedin.com/company/platformio/
+- try PlatformIO IDE for embedded development > https://platformio.org/platformio-ide
+********************************************************************************
+
+Processing custom_build (board: nodemcuv2; platform: espressif8266@4.2.1; framework: arduino)
+--------------------------------------------------------------------------------
+Platform Manager: Installing espressif8266 @ 4.2.1
+Downloading 0% 10% 20% 30% 40%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Platform Manager: espressif8266@4.2.1 has been installed!
+Tool Manager: Installing platformio/toolchain-xtensa @ ~2.100300.220621
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Tool Manager: toolchain-xtensa@2.100300.220621 has been installed!
+Tool Manager: Installing platformio/framework-arduinoespressif8266 @ ~3.30102.0
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Tool Manager: framework-arduinoespressif8266@3.30102.0 has been installed!
+Tool Manager: Installing platformio/tool-esptool @ *
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70%
+Tool Manager: tool-esptool@2.50400.0 has been installed!
+Tool Manager: Installing platformio/tool-esptoolpy @ *
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Collecting cryptography~=46.0.0
+  Downloading cryptography-46.0.7-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (5.7 kB)
+Collecting ecdsa~=0.19.1
+  Downloading ecdsa-0.19.2-py2.py3-none-any.whl.metadata (29 kB)
+Collecting bitstring~=4.3.1
+  Downloading bitstring-4.3.1-py3-none-any.whl.metadata (5.3 kB)
+Collecting reedsolo~=1.7.0
+  Downloading reedsolo-1.7.0-py3-none-any.whl.metadata (23 kB)
+Collecting intelhex~=2.3.0
+  Downloading intelhex-2.3.0-py2.py3-none-any.whl.metadata (2.7 kB)
+Collecting cffi>=2.0.0 (from cryptography~=46.0.0)
+  Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+Collecting six>=1.9.0 (from ecdsa~=0.19.1)
+  Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting bitarray<4.0,>=3.0.0 (from bitstring~=4.3.1)
+  Downloading bitarray-3.12.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+Collecting pycparser (from cffi>=2.0.0->cryptography~=46.0.0)
+  Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+Downloading cryptography-46.0.7-cp311-abi3-manylinux_2_34_x86_64.whl (4.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.5/4.5 MB 272.6 MB/s  0:00:00
+Downloading ecdsa-0.19.2-py2.py3-none-any.whl (150 kB)
+Downloading bitstring-4.3.1-py3-none-any.whl (71 kB)
+Downloading reedsolo-1.7.0-py3-none-any.whl (32 kB)
+Downloading intelhex-2.3.0-py2.py3-none-any.whl (50 kB)
+Downloading bitarray-3.12.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (393 kB)
+Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+Installing collected packages: reedsolo, intelhex, six, pycparser, bitarray, ecdsa, cffi, bitstring, cryptography
+
+Successfully installed bitarray-3.12.5 bitstring-4.3.1 cffi-2.1.1 cryptography-46.0.7 ecdsa-0.19.2 intelhex-2.3.0 pycparser-3.12 reedsolo-1.7.0 six-1.17.0
+Tool Manager: tool-esptoolpy@2.41100.260830 has been installed!
+Tool Manager: Installing platformio/tool-scons @ ~4.41101.0
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Tool Manager: tool-scons@4.41101.0 has been installed!
+Library Manager: Installing git+https://github.com/tignioj/ArduinoUZlib.git#20aff95cd80c141f80bdbf66895409a0046d2c2f
+git version 2.56.1
+Cloning into '/home/runner/.platformio/.cache/tmp/pkg-installing-n2nkww18'...
+HEAD is now at 20aff95 修改README
+Library Manager: ArduinoUZlib@0.0.1+sha.20aff95 has been installed!
+Library Manager: Installing git+https://github.com/Makuna/NeoPixelBus.git#1d7ff38f14d04a976f9c6e365c83a232bcba04fc
+git version 2.56.1
+Cloning into '/home/runner/.platformio/.cache/tmp/pkg-installing-1x62dosd'...
+HEAD is now at 1d7ff38 Use ClearTo(0) for transmit buffers if they exist. (#910)
+Library Manager: NeoPixelBus@2.8.4+sha.1d7ff38 has been installed!
+Library Manager: Resolving dependencies...
+Library Manager: Installing git+https://github.com/Aircoookie/ESPAsyncWebServer.git#v2.4.2
+git version 2.56.1
+Cloning into '/home/runner/.platformio/.cache/tmp/pkg-installing-48fa0mwm'...
+warning: refs/tags/v2.4.2 fb607f9322798a25413e701e470542eca648de6e is not a commit!
+Note: switching to '39b830c852054444ea12a8b5d7fcb4fa004a89d7'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+Library Manager: ESPAsyncWebServerWLED@2.4.2+sha.39b830c has been installed!
+Library Manager: Resolving dependencies...
+Library Manager: Installing me-no-dev/ESPAsyncTCP @ ^1.2.2
+Downloading 0% 10% 20% 30% 40% 50%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Library Manager: ESPAsyncTCP@1.2.2 has been installed!
+Library Manager: Installing marvinroger/AsyncMqttClient @ 0.9.0
+Downloading 0% 10% 20% 30%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Library Manager: AsyncMqttClient@0.9.0 has been installed!
+Library Manager: Resolving dependencies...
+Library Manager: Installing git+https://github.com/blazoncek/QuickESPNow.git#optional-debug
+git version 2.56.1
+Cloning into '/home/runner/.platformio/.cache/tmp/pkg-installing-9g8iie1f'...
+Library Manager: QuickEspNow@0.8.1+sha.2985a4a has been installed!
+Library Manager: Installing makuna/NeoPixelBus @ ^2.8.3
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Library Manager: NeoPixelBus@2.8.4 has been installed!
+Verbose mode can be enabled via `-v, --verbose` option
+Installing node packages
+npm ci
+
+added 66 packages, and audited 67 packages in 751ms
+
+14 packages are looking for funding
+  run `npm fund` for details
+
+4 vulnerabilities (3 moderate, 1 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm run build
+
+> wled@16.0.1 build
+> node tools/cdata.js
+
+
+	  ##  ##      ##        ######    ######
+	##      ##    ##      ##        ##  ##  ##
+	##  ##  ##  ##        ######        ##  ##
+	##  ##  ##  ##        ##            ##  ##
+	  ##  ##      ######    ######    ######
+		 build script for web UI
+
+File wled00/html_ui.h does not exist. Rebuilding...
+Reading wled00/data/index.htm
+Reading wled00/data/pixart/pixart.htm
+Reading wled00/data/pxmagic/pxmagic.htm
+Reading wled00/data/pixelforge/pixelforge.htm
+Reading wled00/data//iro.js as JS_iro
+Reading wled00/data/pixelforge/omggif.js as JS_omggif
+Reading wled00/data/edit.htm as PAGE_edit
+Reading wled00/data/cpal/cpal.htm as PAGE_cpal
+Reading wled00/data/style.css as PAGE_settingsCss
+Reading wled00/data/usermod.htm as PAGE_usermod
+Minified and compressed iro.js from 28248 to 9960 bytes
+Minified and compressed style.css from 3224 to 951 bytes
+Writing 61389 characters into wled00/js_iro.h
+Reading wled00/data/common.js as JS_common
+Minified and compressed omggif.js from 31880 to 2560 bytes
+Writing 16082 characters into wled00/js_omggif.h
+Minified and compressed common.js from 13626 to 3202 bytes
+Reading wled00/data/settings.htm as PAGE_settings
+Minified and compressed usermod.htm from 87 to 94 bytes
+Reading wled00/data/msg.htm as PAGE_msg
+Minified msg.htm from 407 to 364 bytes
+Reading wled00/data/dmxmap.htm as PAGE_dmxmap
+Minified dmxmap.htm from 1495 to 1227 bytes
+Reading wled00/data/update.htm as PAGE_update
+Minified and compressed edit.htm from 17276 to 4143 bytes
+Writing 25766 characters into wled00/html_edit.h
+Minified and compressed settings.htm from 2138 to 730 bytes
+Reading wled00/data/settings_wifi.htm as PAGE_settings_wifi
+Minified and compressed cpal.htm from 27423 to 6447 bytes
+Writing 39883 characters into wled00/html_cpal.h
+Minified and compressed settings_wifi.htm from 12613 to 3325 bytes
+Reading wled00/data/settings_leds.htm as PAGE_settings_leds
+Minified and compressed update.htm from 7589 to 2251 bytes
+Reading wled00/data/welcome.htm as PAGE_welcome
+Minified and compressed welcome.htm from 2523 to 1540 bytes
+Reading wled00/data/liveview.htm as PAGE_liveview
+Minified and compressed liveview.htm from 2765 to 932 bytes
+Reading wled00/data/liveviewws2D.htm as PAGE_liveviewws2D
+Minified and compressed wled00/data/pxmagic/pxmagic.htm from 52402 to 8701 bytes
+Writing wled00/html_pxmagic.h
+Minified and compressed liveviewws2D.htm from 2274 to 779 bytes
+Reading wled00/data/404.htm as PAGE_404
+Minified and compressed 404.htm from 1479 to 873 bytes
+Reading wled00/data/favicon.ico as favicon
+Writing 43747 characters into wled00/html_other.h
+Minified and compressed settings_leds.htm from 52616 to 10318 bytes
+Reading wled00/data/settings_dmx.htm as PAGE_settings_dmx
+Minified and compressed settings_dmx.htm from 3518 to 1363 bytes
+Reading wled00/data/settings_ui.htm as PAGE_settings_ui
+Minified and compressed wled00/data/index.htm from 203284 to 39701 bytes
+Writing wled00/html_ui.h
+Minified and compressed settings_ui.htm from 10224 to 2939 bytes
+Reading wled00/data/settings_sync.htm as PAGE_settings_sync
+Minified and compressed settings_sync.htm from 12269 to 3459 bytes
+Reading wled00/data/settings_time.htm as PAGE_settings_time
+Minified and compressed wled00/data/pixelforge/pixelforge.htm from 44888 to 11041 bytes
+Writing wled00/html_pixelforge.h
+Minified and compressed settings_time.htm from 18473 to 4735 bytes
+Reading wled00/data/settings_sec.htm as PAGE_settings_sec
+Minified and compressed settings_sec.htm from 5816 to 2121 bytes
+Reading wled00/data/settings_um.htm as PAGE_settings_um
+Minified and compressed settings_um.htm from 14598 to 3140 bytes
+Reading wled00/data/settings_2D.htm as PAGE_settings_2D
+Minified and compressed wled00/data/pixart/pixart.htm from 41587 to 7464 bytes
+Writing wled00/html_pixart.h
+Minified and compressed settings_2D.htm from 10708 to 2696 bytes
+Reading wled00/data/settings_pin.htm as PAGE_settings_pin
+Minified and compressed settings_pin.htm from 761 to 456 bytes
+Reading wled00/data/settings_pininfo.htm as PAGE_settings_pininfo
+Minified and compressed settings_pininfo.htm from 2616 to 1093 bytes
+Writing 250763 characters into wled00/html_settings.h
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif8266/nodemcuv2.html
+PLATFORM: Espressif 8266 (4.2.1) > NodeMCU 1.0 (ESP-12E Module)
+HARDWARE: ESP8266 80MHz, 80KB RAM, 4MB Flash
+PACKAGES: 
+ - framework-arduinoespressif8266 @ 3.30102.0 (3.1.2) 
+ - tool-esptool @ 2.50400.0 (5.4.0) 
+ - tool-esptoolpy @ 2.41100.260830 (4.11.0) 
+ - toolchain-xtensa @ 2.100300.220621 (10.3.0)
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ strict
+Library Manager: Installing ESPAsyncUDP
+Downloading 0% 10% 20%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Library Manager: ESPAsyncUDP@0.0.0-alpha+sha.697c75a025 has been installed!
+Library Manager: Installing IRremoteESP8266 @ 2.8.2
+Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Library Manager: IRremoteESP8266@2.8.2 has been installed!
+Library Manager: Installing symlink:///home/runner/work/compile-v2-test/compile-v2-test/src/WLED-16.0.1/usermods/audioreactive
+Library Manager: audioreactive@0.0.0+20261204131808 has been installed!
+Library Manager: Resolving dependencies...
+Library Manager: Installing kosme/arduinoFFT @ 2.0.1
+Downloading 0% 10% 20% 30%
+Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Library Manager: arduinoFFT@2.0.1 has been installed!
+Found 49 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- ESPAsyncTCP @ 1.2.2
+|-- ESPAsyncUDP @ 0.0.0-alpha+sha.697c75a025
+|-- ESP8266PWM
+|-- ArduinoUZlib @ 0.0.1+sha.20aff95
+|-- IRremoteESP8266 @ 2.8.2
+|-- NeoPixelBus @ 2.8.4+sha.1d7ff38
+|-- ESPAsyncWebServerWLED @ 2.4.2+sha.39b830c
+|-- AsyncMqttClient @ 0.9.0
+|-- QuickEspNow @ 0.8.1+sha.2985a4a
+|-- audioreactive
+|-- Wire @ 1.0
+|-- Hash @ 1.0
+|-- ArduinoOTA @ 1.0
+|-- DNSServer @ 1.1.1
+|-- ESP8266WiFi @ 1.0
+|-- ESP8266mDNS @ 1.2
+|-- LittleFS @ 0.1.0
+|-- SPI @ 1.0
+|-- ESP8266WebServer @ 1.0
+Building in release mode
+Compiling .pio/build/custom_build/lib469/audioreactive/audio_reactive.cpp.o
+Compiling .pio/build/custom_build/src/FX.cpp.o
+Compiling .pio/build/custom_build/src/FX_2Dfcn.cpp.o
+Compiling .pio/build/custom_build/src/FX_fcn.cpp.o
+wled00/FX.cpp: In function 'void mode_random_chase()':
+wled00/FX.cpp:1832:11: warning: comparison of integer expressions of different signedness: 'int' and 'unsigned int' [-Wsign-compare]
+ 1832 |     if (i == SEGLEN -1U && SEGENV.aux1 != (it & 0xFFFFU)) { //new first color in next frame
+      |         ~~^~~~~~~~~~~~~
+wled00/FX.cpp: In function 'void mode_pacman()':
+wled00/FX.cpp:3202:23: warning: comparison of integer expressions of different signedness: 'int' and 'unsigned int' [-Wsign-compare]
+ 3202 |     for (int i = 1; i <= numGhosts; i++) {
+      |                     ~~^~~~~~~~~~~~
+wled00/FX.cpp:3210:23: warning: comparison of integer expressions of different signedness: 'int' and 'unsigned int' [-Wsign-compare]
+ 3210 |     for (int i = 0; i < numPowerDots; i++) {
+      |                     ~~^~~~~~~~~~~~~~
+wled00/FX.cpp:3235:21: warning: comparison of integer expressions of different signedness: 'int' and 'unsigned int' [-Wsign-compare]
+ 3235 |   for (int i = 1; i < numPowerDots; i++) {
+      |                   ~~^~~~~~~~~~~~~~
+wled00/FX.cpp:3242:23: warning: comparison of integer expressions of different signedness: 'int' and 'unsigned int' [-Wsign-compare]
+ 3242 |     for (int i = 0; i < numPowerDots; i++) {
+      |                     ~~^~~~~~~~~~~~~~
+wled00/FX.cpp:3250:23: warning: comparison of integer expressions of different signedness: 'int' and 'unsigned int' [-Wsign-compare]
+ 3250 |     for (int i = 1; i <= numGhosts; i++) {
+      |                     ~~^~~~~~~~~~~~
+wled00/FX.cpp:3256:21: warning: comparison of integer expressions of different signedness: 'int' and 'unsigned int' [-Wsign-compare]
+ 3256 |   for (int i = 0; i < numPowerDots; i++) {
+      |                   ~~^~~~~~~~~~~~~~
+wled00/FX.cpp:3263:21: warning: comparison of integer expressions of different signedness: 'int' and 'unsigned int' [-Wsign-compare]
+ 3263 |   for (int j = 0; j < numPowerDots; j++) {
+      |                   ~~^~~~~~~~~~~~~~
+wled00/FX.cpp:3267:25: warning: comparison of integer expressions of different signedness: 'int' and 'unsigned int' [-Wsign-compare]
+ 3267 |       for (int i = 0; i <= numGhosts; i++) {
+      |                       ~~^~~~~~~~~~~~
+wled00/FX.cpp:3271:25: warning: comparison of integer expressions of different signedness: 'int' and 'unsigned int' [-Wsign-compare]
+ 3271 |       for (int i = 1; i <= numGhosts; i++) {
+      |                       ~~^~~~~~~~~~~~
+wled00/FX.cpp:3283:23: warning: comparison of integer expressions of different signedness: 'int' and 'unsigned int' [-Wsign-compare]
+ 3283 |     for (int i = 0; i <= numGhosts; i++) {
+      |                     ~~^~~~~~~~~~~~
+wled00/FX.cpp:3287:23: warning: comparison of integer expressions of different signedness: 'int' and 'unsigned int' [-Wsign-compare]
+ 3287 |     for (int i = 1; i <= numGhosts; i++) {
+      |                     ~~^~~~~~~~~~~~
+wled00/FX.cpp:3293:25: warning: comparison of integer expressions of different signedness: 'int' and 'unsigned int' [-Wsign-compare]
+ 3293 |       for (int i = 0; i < numPowerDots; i++) {
+      |                       ~~^~~~~~~~~~~~~~
+wled00/FX.cpp:3306:23: warning: comparison of integer expressions of different signedness: 'int' and 'unsigned int' [-Wsign-compare]
+ 3306 |     for (int i = 1; i <= numGhosts; i++) {
+      |                     ~~^~~~~~~~~~~~
+wled00/FX.cpp:3317:21: warning: comparison of integer expressions of different signedness: 'int' and 'unsigned int' [-Wsign-compare]
+ 3317 |   for (int i = 1; i <= numGhosts; i++) {
+      |                   ~~^~~~~~~~~~~~
+wled00/FX.cpp: In function 'void mode_ColorClouds()':
+wled00/FX.cpp:5000:21: warning: comparison of integer expressions of different signedness: 'int' and 'unsigned int' [-Wsign-compare]
+ 5000 |   for (int i = 0; i < SEGLEN; i++) {
+wled00/FX.cpp: In function 'void mode_shimmer()':
+wled00/FX.cpp:5133:21: warning: comparison of integer expressions of different signedness: 'int' and 'unsigned int' [-Wsign-compare]
+ 5133 |   for (int i = 0; i < SEGLEN; i++) {
+wled00/FX.cpp: In function 'void mode_2Dgameoflife()':
+wled00/FX.cpp:5431:40: warning: comparison of integer expressions of different signedness: 'unsigned int' and 'int' [-Wsign-compare]
+ 5431 |       cells[i].edgeCell = (x == 0 || x == cols-1 || y == 0 || y == rows-1);
+      |                                      ~~^~~~~~~~~
+wled00/FX.cpp:5431:65: warning: comparison of integer expressions of different signedness: 'unsigned int' and 'int' [-Wsign-compare]
+ 5431 |       cells[i].edgeCell = (x == 0 || x == cols-1 || y == 0 || y == rows-1);
+      |                                                               ~~^~~~~~~~~
+wled00/FX.cpp:5437:42: warning: comparison of integer expressions of different signedness: 'long unsigned int' and 'long int' [-Wsign-compare]
+ 5437 |   if (paused || (strip.now - SEGENV.step < 1000 / map(SEGMENT.speed,0,255,1,42))) {
+      |                  ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+wled00/FX.cpp: In function 'void mode_2Dscrollingtext()':
+wled00/FX.cpp:6476:11: warning: unused variable 'fontWidth' [-Wunused-variable]
+ 6476 |   uint8_t fontWidth = fontManager.getFontWidth(); // for fonts with variable width, this is the max letter width
+      |           ^~~~~~~~~
+wled00/FX_fcn.cpp:1413:16: warning: 'uint8_t _stencil(uint8_t, uint8_t)' defined but not used [-Wunused-function]
+ 1413 | static uint8_t _stencil   (uint8_t a, uint8_t b) { return a ? a : b; } // function unused
+      |                ^~~~~~~~
+wled00/FX_fcn.cpp:1391:16: warning: 'uint8_t _add(uint8_t, uint8_t)' defined but not used [-Wunused-function]
+ 1391 | static uint8_t _add       (uint8_t a, uint8_t b) { unsigned t = a + b; return t > 255 ? 255 : t; } // function unused
+      |                ^~~~
+wled00/FX_fcn.cpp:1390:16: warning: 'uint8_t _bottom(uint8_t, uint8_t)' defined but not used [-Wunused-function]
+ 1390 | static uint8_t _bottom    (uint8_t a, uint8_t b) { return b; } // function unused
+      |                ^~~~~~~
+wled00/FX_fcn.cpp:1389:16: warning: 'uint8_t _top(uint8_t, uint8_t)' defined but not used [-Wunused-function]
+ 1389 | static uint8_t _top       (uint8_t a, uint8_t b) { return a; } // function unused
+      |                ^~~~
+Compiling .pio/build/custom_build/src/FXparticleSystem.cpp.o
+Compiling .pio/build/custom_build/src/alexa.cpp.o
+Compiling .pio/build/custom_build/src/bus_manager.cpp.o
+wled00/FXparticleSystem.cpp: In member function 'void ParticleSystem1D::renderLargeParticle(uint32_t, uint32_t, uint8_t, const CRGBW&, bool)':
+wled00/FXparticleSystem.cpp:1569:11: warning: unused variable 'x_offset' [-Wunused-variable]
+ 1569 |   int32_t x_offset = x_subcenter & (PS_P_RADIUS_1D - 1); // same as modulo PS_P_RADIUS but faster
+      |           ^~~~~~~~
+Compiling .pio/build/custom_build/src/button.cpp.o
+In file included from wled00/bus_manager.cpp:16:
+wled00/bus_manager.h: In constructor 'BusDigital::BusDigital(const BusConfig&)':
+wled00/bus_manager.h:285:14: warning: 'BusDigital::_milliAmpsPerLed' will be initialized after [-Wreorder]
+  285 |     uint8_t  _milliAmpsPerLed;
+      |              ^~~~~~~~~~~~~~~~
+wled00/bus_manager.h:284:14: warning:   'uint16_t BusDigital::_milliAmpsMax' [-Wreorder]
+  284 |     uint16_t _milliAmpsMax;
+      |              ^~~~~~~~~~~~~
+wled00/bus_manager.cpp:129:1: warning:   when initialized here [-Wreorder]
+  129 | BusDigital::BusDigital(const BusConfig &bc)
+      | ^~~~~~~~~~
+In file included from wled00/bus_manager.cpp:16:
+wled00/bus_manager.h:284:14: warning: 'BusDigital::_milliAmpsMax' will be initialized after [-Wreorder]
+  284 |     uint16_t _milliAmpsMax;
+      |              ^~~~~~~~~~~~~
+wled00/bus_manager.h:282:14: warning:   'uint8_t BusDigital::_driverType' [-Wreorder]
+  282 |     uint8_t  _driverType; // 0=RMT (default), 1=I2S
+      |              ^~~~~~~~~~~
+wled00/bus_manager.cpp:129:1: warning:   when initialized here [-Wreorder]
+  129 | BusDigital::BusDigital(const BusConfig &bc)
+      | ^~~~~~~~~~
+Compiling .pio/build/custom_build/src/cfg.cpp.o
+Compiling .pio/build/custom_build/src/colors.cpp.o
+Compiling .pio/build/custom_build/src/dmx_input.cpp.o
+Compiling .pio/build/custom_build/src/dmx_output.cpp.o
+wled00/colors.cpp: In function 'void rgb2hsv(const CRGBW&, CHSV32&)':
+wled00/colors.cpp:400:16: warning: comparison of integer expressions of different signedness: 'uint32_t' {aka 'unsigned int'} and 'int32_t' {aka 'int'} [-Wsign-compare]
+  400 |     if (maxval == r)       hsv.h = (uint16_t)((10923 * (g - b)) / delta);
+      |         ~~~~~~~^~~~
+wled00/colors.cpp:401:21: warning: comparison of integer expressions of different signedness: 'uint32_t' {aka 'unsigned int'} and 'int32_t' {aka 'int'} [-Wsign-compare]
+  401 |     else if (maxval == g)  hsv.h = (uint16_t)(21845 + (10923 * (b - r)) / delta);
+      |              ~~~~~~~^~~~
+Compiling .pio/build/custom_build/src/e131.cpp.o
+Compiling .pio/build/custom_build/src/file.cpp.o
+Compiling .pio/build/custom_build/src/fontmanager.cpp.o
+Compiling .pio/build/custom_build/src/hue.cpp.o
+Compiling .pio/build/custom_build/src/image_loader.cpp.o
+wled00/fontmanager.cpp: In member function 'void FontManager::rebuildCache(const char*)':
+wled00/fontmanager.cpp:227:44: warning: comparison of integer expressions of different signedness: 'int' and 'uint32_t' {aka 'unsigned int'} [-Wsign-compare]
+  227 |       if (file.read(widthTable, numGlyphs) != numGlyphs) { file.close(); return; } // width table starts directly after header if used
+      |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
+Compiling .pio/build/custom_build/src/improv.cpp.o
+Compiling .pio/build/custom_build/src/ir.cpp.o
+Compiling .pio/build/custom_build/src/json.cpp.o
+Compiling .pio/build/custom_build/src/led.cpp.o
+Compiling .pio/build/custom_build/src/lx_parser.cpp.o
+wled00/json.cpp: In function 'void serializePalettes(ArduinoJson::JsonObject, int)':
+wled00/json.cpp:1026:22: warning: comparison of integer expressions of different signedness: 'int' and 'unsigned int' [-Wsign-compare]
+ 1026 |         } else if (i < DYNAMIC_PALETTE_COUNT + FASTLED_PALETTE_COUNT) // palette 6 - 12, fastled palettes
+      |                    ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Compiling .pio/build/custom_build/src/mqtt.cpp.o
+Compiling .pio/build/custom_build/src/net_debug.cpp.o
+Compiling .pio/build/custom_build/src/network.cpp.o
+Compiling .pio/build/custom_build/src/ntp.cpp.o
+Compiling .pio/build/custom_build/src/ota_update.cpp.o
+Compiling .pio/build/custom_build/src/overlay.cpp.o
+wled00/network.cpp: In function 'int findWiFi(bool)':
+wled00/network.cpp:349:32: warning: comparison of integer expressions of different signedness: 'unsigned int' and 'int' [-Wsign-compare]
+  349 |           if (foundBSSID || (n < selected && WiFi.RSSI(o) > rssi-10) || WiFi.RSSI(o) > rssi) {
+      |                              ~~^~~~~~~~~~
+Compiling .pio/build/custom_build/src/palettes.cpp.o
+Compiling .pio/build/custom_build/src/pin_manager.cpp.o
+Compiling .pio/build/custom_build/src/playlist.cpp.o
+Compiling .pio/build/custom_build/src/presets.cpp.o
+Compiling .pio/build/custom_build/src/remote.cpp.o
+Compiling .pio/build/custom_build/src/set.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/dmx/ESPDMX.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/dmx/SparkFunDMX.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/e131/ESPAsyncE131.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/espalexa/EspalexaDevice.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/fastled_slim/fastled_slim.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/network/Network.cpp.o
+wled00/set.cpp: In function 'void handleSettingsSet(AsyncWebServerRequest*, byte)':
+wled00/set.cpp:319:13: warning: comparison of integer expressions of different signedness: 'int' and 'std::vector<Button>::size_type' {aka 'unsigned int'} [-Wsign-compare]
+  319 |       if (i >= buttons.size()) buttons.emplace_back(hw_btn_pin, request->arg(be).toInt()); // add button to vector
+      |           ~~^~~~~~~~~~~~~~~~~
+Compiling .pio/build/custom_build/src/src/dependencies/time/DS1307RTC.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/time/DateStrings.cpp.o
+In file included from /home/runner/.platformio/packages/toolchain-xtensa/xtensa-lx106-elf/include/string.h:175,
+                 from wled00/src/dependencies/time/DateStrings.cpp:22:
+wled00/src/dependencies/time/DateStrings.cpp: In function 'char* monthStr(uint8_t)':
+wled00/src/dependencies/time/DateStrings.cpp:72:22: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+   72 |     strcpy_P(buffer, (PGM_P)pgm_read_word(&(monthNames_P[month])));
+      |                      ^
+wled00/src/dependencies/time/DateStrings.cpp: In function 'char* dayStr(uint8_t)':
+wled00/src/dependencies/time/DateStrings.cpp:86:21: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+   86 |    strcpy_P(buffer, (PGM_P)pgm_read_word(&(dayNames_P[day])));
+      |                     ^
+Compiling .pio/build/custom_build/src/src/dependencies/time/Time.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/timezone/Timezone.cpp.o
+Compiling .pio/build/custom_build/src/udp.cpp.o
+Compiling .pio/build/custom_build/src/um_manager.cpp.o
+Compiling .pio/build/custom_build/src/usermod.cpp.o
+Compiling .pio/build/custom_build/src/util.cpp.o
+In file included from wled00/fcn_declare.h:4,
+                 from wled00/wled.h:192,
+                 from wled00/um_manager.cpp:1:
+wled00/um_manager.cpp: In function 'size_t UsermodManager::getModCount()':
+wled00/dynarray.h:21:38: warning: array subscript 0 is outside array bounds of 'Usermod* const [0]' [-Warray-bounds]
+   21 | #define DYNARRAY_LENGTH(array_name) (&DYNARRAY_END(array_name)[0] - &DYNARRAY_BEGIN(array_name)[0])
+      |                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+wled00/um_manager.cpp:16:10: note: in expansion of macro 'DYNARRAY_LENGTH'
+   16 |   return DYNARRAY_LENGTH(usermods);
+      |          ^~~~~~~~~~~~~~~
+wled00/um_manager.cpp:13:28: note: while referencing 'usermods_end'
+   13 | DECLARE_DYNARRAY(Usermod*, usermods);
+      |                            ^~~~~~~~
+wled00/dynarray.h:20:34: note: in definition of macro 'DYNARRAY_END'
+   20 | #define DYNARRAY_END(array_name) array_name##_end
+      |                                  ^~~~~~~~~~
+wled00/um_manager.cpp:13:1: note: in expansion of macro 'DECLARE_DYNARRAY'
+   13 | DECLARE_DYNARRAY(Usermod*, usermods);
+      | ^~~~~~~~~~~~~~~~
+wled00/dynarray.h:21:69: warning: array subscript 0 is outside array bounds of 'Usermod* const [0]' [-Warray-bounds]
+   21 | #define DYNARRAY_LENGTH(array_name) (&DYNARRAY_END(array_name)[0] - &DYNARRAY_BEGIN(array_name)[0])
+      |                                                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+wled00/um_manager.cpp:16:10: note: in expansion of macro 'DYNARRAY_LENGTH'
+   16 |   return DYNARRAY_LENGTH(usermods);
+      |          ^~~~~~~~~~~~~~~
+wled00/um_manager.cpp:13:28: note: while referencing 'usermods_begin'
+   13 | DECLARE_DYNARRAY(Usermod*, usermods);
+      |                            ^~~~~~~~
+wled00/dynarray.h:19:36: note: in definition of macro 'DYNARRAY_BEGIN'
+   19 | #define DYNARRAY_BEGIN(array_name) array_name##_begin
+      |                                    ^~~~~~~~~~
+wled00/um_manager.cpp:13:1: note: in expansion of macro 'DECLARE_DYNARRAY'
+   13 | DECLARE_DYNARRAY(Usermod*, usermods);
+      | ^~~~~~~~~~~~~~~~
+Compiling .pio/build/custom_build/src/wled.cpp.o
+Compiling .pio/build/custom_build/src/wled_main.cpp.o
+Compiling .pio/build/custom_build/src/wled_math.cpp.o
+Compiling .pio/build/custom_build/src/wled_metadata.cpp.o
+Compiling .pio/build/custom_build/src/wled_serial.cpp.o
+wled00/wled.cpp: In member function 'void WLED::setup()':
+wled00/wled.cpp:519:25: warning: 'void ESP8266WiFiGenericClass::onEvent(WiFiEventCb, WiFiEvent_t)' is deprecated [-Wdeprecated-declarations]
+  519 |   WiFi.onEvent(WiFiEvent);
+      |                         ^
+In file included from /home/runner/.platformio/packages/framework-arduinoespressif8266/libraries/ESP8266WiFi/src/ESP8266WiFiSTA.h:28,
+                 from /home/runner/.platformio/packages/framework-arduinoespressif8266/libraries/ESP8266WiFi/src/ESP8266WiFi.h:34,
+                 from wled00/wled.h:79,
+                 from wled00/wled.cpp:2:
+/home/runner/.platformio/packages/framework-arduinoespressif8266/libraries/ESP8266WiFi/src/ESP8266WiFiGeneric.h:71:14: note: declared here
+   71 |         void onEvent(WiFiEventCb cb, WiFiEvent_t event = WIFI_EVENT_ANY) __attribute__((deprecated));
+      |              ^~~~~~~
+wled00/wled.cpp: In member function 'void WLED::initConnection()':
+wled00/wled.cpp:786:23: warning: comparison of integer expressions of different signedness: 'int' and 'unsigned int' [-Wsign-compare]
+  786 |     for (int i = 0; i < sizeof(multiWiFi[selectedWiFi].bssid); i++) {
+      |                     ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+wled00/wled.cpp: In member function 'void WLED::handleConnection()':
+wled00/wled.cpp:950:26: warning: comparison of integer expressions of different signedness: 'int8_t' {aka 'signed char'} and 'std::vector<WiFiConfig>::size_type' {aka 'unsigned int'} [-Wsign-compare]
+  950 |       if (++selectedWiFi >= multiWiFi.size()) selectedWiFi = 0; // we couldn't connect, try with another network from the list
+      |           ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+Compiling .pio/build/custom_build/src/wled_server.cpp.o
+Compiling .pio/build/custom_build/src/ws.cpp.o
+Compiling .pio/build/custom_build/src/xml.cpp.o
+Generating LD script .pio/build/custom_build/ld/local.eagle.app.v6.common.ld
+patch_esp8266_ld([".pio/build/custom_build/ld/local.eagle.app.v6.common.ld"], ["/home/runner/.platformio/packages/framework-arduinoespressif8266/tools/sdk/ld/eagle.app.v6.common.ld.h"])
+Compiling .pio/build/custom_build/libd05/ESPAsyncTCP/AsyncPrinter.cpp.o
+Compiling .pio/build/custom_build/libd05/ESPAsyncTCP/ESPAsyncTCP.cpp.o
+Compiling .pio/build/custom_build/libd05/ESPAsyncTCP/ESPAsyncTCPbuffer.cpp.o
+Compiling .pio/build/custom_build/libd05/ESPAsyncTCP/SyncClient.cpp.o
+Compiling .pio/build/custom_build/libd05/ESPAsyncTCP/tcp_axtls.c.o
+Compiling .pio/build/custom_build/libe5f/ESPAsyncUDP/AsyncUDP.cpp.o
+Compiling .pio/build/custom_build/lib7d0/ESP8266PWM/core_esp8266_waveform_phase.cpp.o
+Compiling .pio/build/custom_build/libba7/ArduinoUZlib/ArduinoUZlib.cpp.o
+Archiving .pio/build/custom_build/libe5f/libESPAsyncUDP.a
+Indexing .pio/build/custom_build/libe5f/libESPAsyncUDP.a
+Archiving .pio/build/custom_build/libd05/libESPAsyncTCP.a
+Indexing .pio/build/custom_build/libd05/libESPAsyncTCP.a
+Compiling .pio/build/custom_build/libba7/ArduinoUZlib/adler32.c.o
+Compiling .pio/build/custom_build/libba7/ArduinoUZlib/crc32.c.o
+Compiling .pio/build/custom_build/libba7/ArduinoUZlib/defl_static.c.o
+Compiling .pio/build/custom_build/libba7/ArduinoUZlib/genlz77.c.o
+.pio/libdeps/custom_build/ArduinoUZlib/src/ArduinoUZlib.cpp: In static member function 'static int32_t ArduinoUZlib::decompress(uint8_t*, uint32_t, uint8_t*&, uint32_t&)':
+.pio/libdeps/custom_build/ArduinoUZlib/src/ArduinoUZlib.cpp:60:28: warning: format '%lu' expects argument of type 'long unsigned int', but argument 2 has type 'int' [-Wformat=]
+   60 |     printf("decompressed %lu bytes\n", d.dest - dest);
+      |                          ~~^           ~~~~~~~~~~~~~
+      |                            |                  |
+      |                            long unsigned int  int
+      |                          %u
+.pio/libdeps/custom_build/ArduinoUZlib/src/ArduinoUZlib.cpp:15:25: warning: variable 'outlen' set but not used [-Wunused-but-set-variable]
+   15 |  unsigned int len,dlen, outlen;
+      |                         ^~~~~~
+Archiving .pio/build/custom_build/lib7d0/libESP8266PWM.a
+Indexing .pio/build/custom_build/lib7d0/libESP8266PWM.a
+Compiling .pio/build/custom_build/libba7/ArduinoUZlib/tinfgzip.c.o
+Compiling .pio/build/custom_build/libba7/ArduinoUZlib/tinflate.c.o
+Compiling .pio/build/custom_build/libba7/ArduinoUZlib/tinfzlib.c.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/IRac.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/IRrecv.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/IRsend.cpp.o
+Archiving .pio/build/custom_build/libba7/libArduinoUZlib.a
+Indexing .pio/build/custom_build/libba7/libArduinoUZlib.a
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/IRtext.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/IRtimer.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/IRutils.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Airton.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Airwell.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Aiwa.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Amcor.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Argo.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Arris.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Bose.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Carrier.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Coolix.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Corona.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Daikin.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Delonghi.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Denon.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Dish.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Doshisha.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Ecoclim.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Electra.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_EliteScreens.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Epson.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Fujitsu.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_GICable.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_GlobalCache.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Goodweather.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Gree.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Haier.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Hitachi.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Inax.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_JVC.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Kelon.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Kelvinator.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_LG.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Lasertag.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Lego.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Lutron.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_MWM.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Magiquest.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Metz.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Midea.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_MilesTag2.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Mirage.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Mitsubishi.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_MitsubishiHeavy.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Multibrackets.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_NEC.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Neoclima.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Nikai.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Panasonic.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Pioneer.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Pronto.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_RC5_RC6.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_RCMM.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Rhoss.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Samsung.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Sanyo.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Sharp.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Sherwood.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Sony.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Symphony.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Tcl.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Technibel.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Teco.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Teknopoint.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Toshiba.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Transcold.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Trotec.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Truma.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Vestel.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Voltas.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Whirlpool.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Whynter.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Xmp.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Zepeal.cpp.o
+Compiling .pio/build/custom_build/lib16a/SPI/SPI.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/animations/NeoPixelAnimator.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/colors/HsbColor.cpp.o
+Archiving .pio/build/custom_build/libf83/libIRremoteESP8266.a
+Indexing .pio/build/custom_build/libf83/libIRremoteESP8266.a
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/colors/HslColor.cpp.o
+Archiving .pio/build/custom_build/lib16a/libSPI.a
+Indexing .pio/build/custom_build/lib16a/libSPI.a
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/colors/HtmlColor.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/colors/HtmlColorNameStrings.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/colors/HtmlColorNames.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/colors/HtmlColorShortNames.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/colors/NeoGammaDynamicTableMethod.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/colors/NeoGammaTableMethod.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/colors/Rgb48Color.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/colors/RgbColor.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/colors/RgbColorBase.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/colors/Rgbw64Color.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/colors/RgbwColor.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/colors/Rgbww80Color.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/colors/RgbwwColor.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/colors/RgbwwwColor.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/colors/SegmentDigit.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/methods/Esp32_i2s.c.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/methods/FractionClk.c.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/methods/NeoEsp32RmtMethod.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/methods/NeoEsp8266I2sMethodCore.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/methods/NeoEsp8266UartMethod.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/methods/NeoEspBitBangMethod.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/methods/NeoPixelAvr.c.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/methods/Rp2040/NeoRp2040PioMonoProgram.cpp.o
+Compiling .pio/build/custom_build/libd9c/Hash/Hash.cpp.o
+Compiling .pio/build/custom_build/libbc1/LittleFS/LittleFS.cpp.o
+Compiling .pio/build/custom_build/libbc1/LittleFS/lfs.c.o
+In file included from /home/runner/.platformio/packages/framework-arduinoespressif8266/libraries/LittleFS/src/lfs.c:10:
+/home/runner/.platformio/packages/framework-arduinoespressif8266/libraries/LittleFS/src/../lib/littlefs/lfs.c:450:13: warning: 'lfs_mlist_isopen' defined but not used [-Wunused-function]
+  450 | static bool lfs_mlist_isopen(struct lfs_mlist *head,
+      |             ^~~~~~~~~~~~~~~~
+Archiving .pio/build/custom_build/lib373/libNeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe.a
+Indexing .pio/build/custom_build/lib373/libNeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe.a
+Compiling .pio/build/custom_build/libbc1/LittleFS/lfs_util.c.o
+Compiling .pio/build/custom_build/lib9e9/ESP8266WiFi/BearSSLHelpers.cpp.o
+Archiving .pio/build/custom_build/libd9c/libHash.a
+Indexing .pio/build/custom_build/libd9c/libHash.a
+Compiling .pio/build/custom_build/lib9e9/ESP8266WiFi/CertStoreBearSSL.cpp.o
+Compiling .pio/build/custom_build/lib9e9/ESP8266WiFi/ESP8266WiFi.cpp.o
+Compiling .pio/build/custom_build/lib9e9/ESP8266WiFi/ESP8266WiFiAP.cpp.o
+Archiving .pio/build/custom_build/libbc1/libLittleFS.a
+Indexing .pio/build/custom_build/libbc1/libLittleFS.a
+Compiling .pio/build/custom_build/lib9e9/ESP8266WiFi/ESP8266WiFiGeneric.cpp.o
+Compiling .pio/build/custom_build/lib9e9/ESP8266WiFi/ESP8266WiFiGratuitous.cpp.o
+Compiling .pio/build/custom_build/lib9e9/ESP8266WiFi/ESP8266WiFiMulti.cpp.o
+Compiling .pio/build/custom_build/lib9e9/ESP8266WiFi/ESP8266WiFiSTA-WPS.cpp.o
+Compiling .pio/build/custom_build/lib9e9/ESP8266WiFi/ESP8266WiFiSTA.cpp.o
+Compiling .pio/build/custom_build/lib9e9/ESP8266WiFi/ESP8266WiFiScan.cpp.o
+Compiling .pio/build/custom_build/lib9e9/ESP8266WiFi/WiFiClient.cpp.o
+Compiling .pio/build/custom_build/lib9e9/ESP8266WiFi/WiFiClientSecureBearSSL.cpp.o
+Compiling .pio/build/custom_build/lib9e9/ESP8266WiFi/WiFiServer.cpp.o
+Compiling .pio/build/custom_build/lib9e9/ESP8266WiFi/WiFiServerSecureBearSSL.cpp.o
+Compiling .pio/build/custom_build/lib9e9/ESP8266WiFi/WiFiUdp.cpp.o
+Compiling .pio/build/custom_build/lib9e9/ESP8266WiFi/enable_wifi_at_boot_time.cpp.o
+Compiling .pio/build/custom_build/libee8/ESPAsyncWebServerWLED/AsyncEventSource.cpp.o
+Compiling .pio/build/custom_build/libee8/ESPAsyncWebServerWLED/AsyncWebSocket.cpp.o
+Compiling .pio/build/custom_build/libee8/ESPAsyncWebServerWLED/ContentTypes.cpp.o
+Archiving .pio/build/custom_build/lib9e9/libESP8266WiFi.a
+Indexing .pio/build/custom_build/lib9e9/libESP8266WiFi.a
+Compiling .pio/build/custom_build/libee8/ESPAsyncWebServerWLED/DynamicBuffer.cpp.o
+Compiling .pio/build/custom_build/libee8/ESPAsyncWebServerWLED/SPIFFSEditor.cpp.o
+Compiling .pio/build/custom_build/libee8/ESPAsyncWebServerWLED/WebAuthentication.cpp.o
+Compiling .pio/build/custom_build/libee8/ESPAsyncWebServerWLED/WebHandlers.cpp.o
+Compiling .pio/build/custom_build/libee8/ESPAsyncWebServerWLED/WebRequest.cpp.o
+Compiling .pio/build/custom_build/libee8/ESPAsyncWebServerWLED/WebResponses.cpp.o
+Compiling .pio/build/custom_build/libee8/ESPAsyncWebServerWLED/WebServer.cpp.o
+Compiling .pio/build/custom_build/libd02/AsyncMqttClient/AsyncMqttClient.cpp.o
+Compiling .pio/build/custom_build/libd02/AsyncMqttClient/AsyncMqttClient/Packets/ConnAckPacket.cpp.o
+Compiling .pio/build/custom_build/libd02/AsyncMqttClient/AsyncMqttClient/Packets/Out/Connect.cpp.o
+Archiving .pio/build/custom_build/libee8/libESPAsyncWebServerWLED.a
+Indexing .pio/build/custom_build/libee8/libESPAsyncWebServerWLED.a
+Compiling .pio/build/custom_build/libd02/AsyncMqttClient/AsyncMqttClient/Packets/Out/Disconn.cpp.o
+Compiling .pio/build/custom_build/libd02/AsyncMqttClient/AsyncMqttClient/Packets/Out/OutPacket.cpp.o
+Compiling .pio/build/custom_build/libd02/AsyncMqttClient/AsyncMqttClient/Packets/Out/PingReq.cpp.o
+Compiling .pio/build/custom_build/libd02/AsyncMqttClient/AsyncMqttClient/Packets/Out/PubAck.cpp.o
+Compiling .pio/build/custom_build/libd02/AsyncMqttClient/AsyncMqttClient/Packets/Out/Publish.cpp.o
+Compiling .pio/build/custom_build/libd02/AsyncMqttClient/AsyncMqttClient/Packets/Out/Subscribe.cpp.o
+Compiling .pio/build/custom_build/libd02/AsyncMqttClient/AsyncMqttClient/Packets/Out/Unsubscribe.cpp.o
+Compiling .pio/build/custom_build/libd02/AsyncMqttClient/AsyncMqttClient/Packets/PingRespPacket.cpp.o
+Compiling .pio/build/custom_build/libd02/AsyncMqttClient/AsyncMqttClient/Packets/PubAckPacket.cpp.o
+Compiling .pio/build/custom_build/libd02/AsyncMqttClient/AsyncMqttClient/Packets/PubCompPacket.cpp.o
+Compiling .pio/build/custom_build/libd02/AsyncMqttClient/AsyncMqttClient/Packets/PubRecPacket.cpp.o
+Compiling .pio/build/custom_build/libd02/AsyncMqttClient/AsyncMqttClient/Packets/PubRelPacket.cpp.o
+Compiling .pio/build/custom_build/libd02/AsyncMqttClient/AsyncMqttClient/Packets/PublishPacket.cpp.o
+Compiling .pio/build/custom_build/libd02/AsyncMqttClient/AsyncMqttClient/Packets/SubAckPacket.cpp.o
+Compiling .pio/build/custom_build/libd02/AsyncMqttClient/AsyncMqttClient/Packets/UnsubAckPacket.cpp.o
+Compiling .pio/build/custom_build/lib988/QuickEspNow/QuickEspNow_esp32.cpp.o
+Compiling .pio/build/custom_build/lib988/QuickEspNow/QuickEspNow_esp8266.cpp.o
+Compiling .pio/build/custom_build/libab9/arduinoFFT/arduinoFFT.cpp.o
+Archiving .pio/build/custom_build/libd02/libAsyncMqttClient.a
+Indexing .pio/build/custom_build/libd02/libAsyncMqttClient.a
+Compiling .pio/build/custom_build/lib666/Wire/Wire.cpp.o
+Compiling .pio/build/custom_build/lib6eb/ESP8266mDNS/ESP8266mDNS.cpp.o
+Archiving .pio/build/custom_build/lib666/libWire.a
+Indexing .pio/build/custom_build/lib666/libWire.a
+Compiling .pio/build/custom_build/lib6eb/ESP8266mDNS/LEAmDNS.cpp.o
+Archiving .pio/build/custom_build/lib988/libQuickEspNow.a
+Indexing .pio/build/custom_build/lib988/libQuickEspNow.a
+Compiling .pio/build/custom_build/lib6eb/ESP8266mDNS/LEAmDNS_Control.cpp.o
+Archiving .pio/build/custom_build/libab9/libarduinoFFT.a
+Indexing .pio/build/custom_build/libab9/libarduinoFFT.a
+Compiling .pio/build/custom_build/lib6eb/ESP8266mDNS/LEAmDNS_Helpers.cpp.o
+Compiling .pio/build/custom_build/lib6eb/ESP8266mDNS/LEAmDNS_Structs.cpp.o
+Compiling .pio/build/custom_build/lib6eb/ESP8266mDNS/LEAmDNS_Transfer.cpp.o
+Compiling .pio/build/custom_build/libe12/ArduinoOTA/ArduinoOTA.cpp.o
+Compiling .pio/build/custom_build/lib811/DNSServer/DNSServer.cpp.o
+Compiling .pio/build/custom_build/libd36/ESP8266WebServer/detail/mimetable.cpp.o
+Archiving .pio/build/custom_build/libd36/libESP8266WebServer.a
+Indexing .pio/build/custom_build/libd36/libESP8266WebServer.a
+Archiving .pio/build/custom_build/libFrameworkArduinoVariant.a
+Indexing .pio/build/custom_build/libFrameworkArduinoVariant.a
+Compiling .pio/build/custom_build/FrameworkArduino/Crypto.cpp.o
+Archiving .pio/build/custom_build/lib811/libDNSServer.a
+Indexing .pio/build/custom_build/lib811/libDNSServer.a
+Compiling .pio/build/custom_build/FrameworkArduino/Esp-frag.cpp.o
+Archiving .pio/build/custom_build/lib6eb/libESP8266mDNS.a
+Indexing .pio/build/custom_build/lib6eb/libESP8266mDNS.a
+Compiling .pio/build/custom_build/FrameworkArduino/Esp-version.cpp.o
+Archiving .pio/build/custom_build/libe12/libArduinoOTA.a
+Indexing .pio/build/custom_build/libe12/libArduinoOTA.a
+Compiling .pio/build/custom_build/FrameworkArduino/Esp.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/FS.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/FSnoop.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/FunctionalInterrupt.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/HardwareSerial.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/IPAddress.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/LwipDhcpServer-NonOS.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/LwipDhcpServer.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/LwipIntf.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/LwipIntfCB.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/MD5Builder.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/Print.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/Schedule.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/StackThunk.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/Stream.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/StreamSend.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/Tone.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/TypeConversion.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/Updater.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/WMath.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/WString.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/abi.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/aes_unwrap.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/base64.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/cbuf.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/cont.S.o
+Compiling .pio/build/custom_build/FrameworkArduino/cont_util.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/core_esp8266_app_entry_noextra4k.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/core_esp8266_eboot_command.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/core_esp8266_features.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/core_esp8266_flash_quirks.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/core_esp8266_flash_utils.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/core_esp8266_i2s.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/core_esp8266_main.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/core_esp8266_non32xfer.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/core_esp8266_noniso.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/core_esp8266_phy.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/core_esp8266_postmortem.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/core_esp8266_si2c.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/core_esp8266_sigma_delta.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/core_esp8266_spi_utils.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/core_esp8266_timer.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/core_esp8266_vm.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/core_esp8266_waveform_phase.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/core_esp8266_waveform_pwm.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/core_esp8266_wiring.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/core_esp8266_wiring_analog.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/core_esp8266_wiring_digital.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/core_esp8266_wiring_pulse.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/core_esp8266_wiring_pwm.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/core_esp8266_wiring_shift.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/crc32.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/debug.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/exc-c-wrapper-handler.S.o
+Compiling .pio/build/custom_build/FrameworkArduino/exc-sethandler.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/flash_hal.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/gdb_hooks.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/heap.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/hwdt_app_entry.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/libb64/cdecode.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/libb64/cencode.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/libc_replacements.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/mmu_iram.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/reboot_uart_dwnld.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/spiffs/spiffs_cache.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/spiffs/spiffs_check.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/spiffs/spiffs_gc.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/spiffs/spiffs_hydrogen.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/spiffs/spiffs_nucleus.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/spiffs_api.cpp.o
+/home/runner/.platformio/packages/framework-arduinoespressif8266/cores/esp8266/mmu_iram.cpp:29:34: note: '#pragma message: ICACHE size 16K'
+   29 | #pragma message("ICACHE size 16K")
+      |                                  ^
+Compiling .pio/build/custom_build/FrameworkArduino/sqrt32.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/stdlib_noniso.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/time.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/uart.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/umm_malloc/umm_info.c.o
+Compiling .pio/build/custom_build/FrameworkArduino/umm_malloc/umm_integrity.c.o
+Compiling .pio/build/custom_build/FrameworkArduino/umm_malloc/umm_local.c.o
+Compiling .pio/build/custom_build/FrameworkArduino/umm_malloc/umm_malloc.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/umm_malloc/umm_poison.c.o
+Compiling .pio/build/custom_build/FrameworkArduino/wpa2_eap_patch.cpp.o
+Archiving .pio/build/custom_build/libFrameworkArduino.a
+Indexing .pio/build/custom_build/libFrameworkArduino.a
+Linking .pio/build/custom_build/firmware.elf
+Checking linked optional modules (usermods) in map file
+INFO: 1 libraries linked as WLED optional/user modules
+INFO: 1 usermod object entries
+INFO: Checking for usermod compilation units...
+Retrieving maximum program size .pio/build/custom_build/firmware.elf
+Checking size .pio/build/custom_build/firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [======    ]  57.3% (used 46960 bytes from 81920 bytes)
+Flash: [========= ]  89.2% (used 931655 bytes from 1044464 bytes)
+Building .pio/build/custom_build/firmware.bin
+/home/runner/.platformio/packages/framework-arduinoespressif8266/tools/elf2bin.py:54: SyntaxWarning: invalid escape sequence '\s'
+  words = re.split('\s+', line)
+/home/runner/.platformio/packages/framework-arduinoespressif8266/tools/elf2bin.py:73: SyntaxWarning: invalid escape sequence '\s'
+  words = re.split('\s+', line)
+Creating BIN file ".pio/build/custom_build/firmware.bin" using "/home/runner/.platformio/packages/framework-arduinoespressif8266/bootloaders/eboot/eboot.elf" and ".pio/build/custom_build/firmware.elf"
+bin_rename_copy([".pio/build/custom_build/firmware.bin"], [".pio/build/custom_build/firmware.elf"])
+Copying .pio/build/custom_build/firmware.bin to build_output/release/WLED_16.0.1_ESP8266.bin
+Creating gzip file build_output/release/WLED_16.0.1_ESP8266.bin.gz from build_output/release/WLED_16.0.1_ESP8266.bin
+Found linker mapfile /home/runner/work/compile-v2-test/compile-v2-test/src/WLED-16.0.1/.pio/build/custom_build/firmware.map
+======================== [SUCCESS] Took 123.85 seconds ========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+custom_build   SUCCESS   00:02:03.853
+========================= 1 succeeded in 00:02:03.853 =========================
+(exit code 0)

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "source": "pio",
+  "env": "custom_build",
+  "release_name": "ESP8266",
+  "product_name": null,
+  "version": "16.0.1",
+  "repo": null,
+  "branch": null,
+  "tag": "v16.0.1",
+  "commit": null,
+  "built_at": "2026-12-04T13:24:52Z",
+  "chip": "ESP8266",
+  "flash": {
+    "size_mb": 4,
+    "min_mb": null,
+    "mode": "dout",
+    "freq": "40m"
+  },
+  "idf": null,
+  "psram": false,
+  "features": [],
+  "app_offset": 0,
+  "parts": [
+    {
+      "role": "app",
+      "file": "wled.bin",
+      "offset": 0,
+      "size": 935808,
+      "sha256": "7347264d8e7f6d65d15b4da141b24d55e4f19451e0b97afb400d55bc68733a64"
+    }
+  ]
+}

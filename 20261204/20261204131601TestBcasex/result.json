@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "ok": false,
+  "ident": "20261204131601TestBcasex",
+  "date": "20261204",
+  "env": "esp32_eth",
+  "repo_url": "https://github.com/wled/WLED/archive/refs/tags/v16.0.1.zip",
+  "hacks": [],
+  "steps": {
+    "source": "success",
+    "compile": "success",
+    "package": "failure"
+  },
+  "files": [
+    "log.txt",
+    "pio-config.json"
+  ],
+  "finished_at": "2026-12-04T13:19:32Z"
+}

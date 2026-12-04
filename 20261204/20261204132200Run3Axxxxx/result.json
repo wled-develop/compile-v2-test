@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "ok": true,
+  "ident": "20261204132200Run3Axxxxx",
+  "date": "20261204",
+  "env": "esp32dev",
+  "repo_url": "https://github.com/wled/WLED/archive/refs/tags/v16.0.1.zip",
+  "hacks": [
+    0
+  ],
+  "steps": {
+    "source": "success",
+    "compile": "success",
+    "package": "success"
+  },
+  "files": [
+    "boot_app0.bin",
+    "bootloader.bin",
+    "build-info.json",
+    "log.txt",
+    "partitions.bin",
+    "pio-config.json",
+    "wled.bin"
+  ],
+  "finished_at": "2026-12-04T13:24:38Z"
+}

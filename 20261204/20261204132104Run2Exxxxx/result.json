@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "ok": false,
+  "ident": "20261204132104Run2Exxxxx",
+  "date": "20261204",
+  "env": "nodemcuv2",
+  "repo_url": "https://github.com/wled/WLED/archive/refs/tags/v16.0.1.zip",
+  "hacks": [],
+  "steps": {
+    "source": "skipped",
+    "compile": "skipped",
+    "package": "skipped"
+  },
+  "files": [
+    "log.txt"
+  ],
+  "finished_at": "2026-12-04T13:22:07Z"
+}

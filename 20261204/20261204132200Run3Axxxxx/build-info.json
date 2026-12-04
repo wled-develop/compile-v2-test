@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "source": "pio",
+  "env": "custom_build",
+  "release_name": "ESP32",
+  "product_name": null,
+  "version": "16.0.1",
+  "repo": null,
+  "branch": null,
+  "tag": "v16.0.1",
+  "commit": null,
+  "built_at": "2026-12-04T13:24:38Z",
+  "chip": "ESP32",
+  "flash": {
+    "size_mb": 4,
+    "min_mb": 4.0,
+    "mode": "dio",
+    "freq": "40m"
+  },
+  "idf": "4.4.8.240628",
+  "psram": false,
+  "features": [],
+  "app_offset": 65536,
+  "parts": [
+    {
+      "role": "bootloader",
+      "file": "bootloader.bin",
+      "offset": 4096,
+      "size": 15920,
+      "sha256": "1453a260e5364d74eacb7ab4b6f3681901b40bffb7ecc6ec91c97fc951d38088"
+    },
+    {
+      "role": "partitions",
+      "file": "partitions.bin",
+      "offset": 32768,
+      "size": 3072,
+      "sha256": "ab7a19ebb0ea19e684687802f2d8f199225a270c6b7dd72d73e8a8876f382e73"
+    },
+    {
+      "role": "boot_app0",
+      "file": "boot_app0.bin",
+      "offset": 57344,
+      "size": 8192,
+      "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+    },
+    {
+      "role": "app",
+      "file": "wled.bin",
+      "offset": 65536,
+      "size": 1309824,
+      "sha256": "6e2d4b73d495da6b8e290af097b07a0551f1efaa4d8c6c090271f01fee476b55"
+    }
+  ]
+}

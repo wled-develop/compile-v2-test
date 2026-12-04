@@ -1,0 +1,22 @@
+Build 20261204132103Run2Dxxxxx: https://github.com/MoonModules/WLED-MM/archive/refs/heads/mdev.zip, base environment esp32_4MB_S, hacks -
+Repo to build:
+https://github.com/MoonModules/WLED-MM/archive/refs/heads/mdev.zip
+Environment to build:
+[env:custom_build]
+extends = env:esp32_4MB_S
+build_flags = ${env:esp32_4MB_S.build_flags} -D WLED_DISABLE_ALEXA
+Hacks to apply:
+$ npm install
+
+added 67 packages, and audited 68 packages in 1s
+
+13 packages are looking for funding
+  run `npm fund` for details
+
+2 vulnerabilities (1 moderate, 1 high)
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+(exit code 0)

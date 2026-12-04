@@ -1,0 +1,98 @@
+# WLED online compiler, workflow v2 (CMP-03, CMP-07, CMP-19, CMP-20, CMP-30, CMP-34).
+# Started by v2/build.php (public: myrepo1) or cs-api/v2/build.php (private: compileservice); the same file
+# in both repositories. The legacy workflow wled-compile.yaml stays unchanged and keeps running in parallel.
+#
+# - inputs only through env: (never ${{ }} inside run:), checked again by scripts/common.py
+# - run-name carries the ident, so the page finds its run (CMP-30)
+# - named steps are the progress the page shows (CMP-03); do not rename them without updating the page
+# - result: <date>/<ident>/ with log.txt, result.json, build-info.json + parts (package format of the
+#   installer, CMP-07) and pio-config.json (configuration as PlatformIO resolved it, CMP-34)
+name: WLED compile v2
+run-name: build ${{ inputs.ident }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      envtext:
+        description: 'env text ([env:custom_build] …)'
+        required: true
+      ident:
+        description: 'ident of the build'
+        required: true
+      date:
+        description: 'date folder (YYYYMMDD)'
+        required: true
+      repo_url:
+        description: 'source archive (github.com/…/archive/refs/…zip)'
+        required: true
+      env:
+        description: 'base environment (information only)'
+        required: false
+        default: ''
+      hacks:
+        description: 'hack ids, separated by ;'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      IN_ENVTEXT: ${{ inputs.envtext }}
+      IN_IDENT: ${{ inputs.ident }}
+      IN_DATE: ${{ inputs.date }}
+      IN_REPO_URL: ${{ inputs.repo_url }}
+      IN_ENV: ${{ inputs.env }}
+      IN_HACKS: ${{ inputs.hacks }}
+      OUT: ${{ github.workspace }}/out
+      SRC: ${{ github.workspace }}/src
+    steps:
+      - name: Prepare
+        uses: actions/checkout@v6
+        with:
+          sparse-checkout: scripts
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Check order
+        run: python3 scripts/check_order.py
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install PlatformIO
+        run: |
+          python -m pip install --upgrade pip
+          pip install --upgrade platformio
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 20
+
+      - name: Fetch source
+        id: source
+        run: python scripts/fetch_source.py
+
+      - name: Compile
+        id: compile
+        run: python scripts/compile.py
+
+      - name: Package
+        id: package
+        run: python scripts/package.py
+
+      - name: Store result
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OUTCOME_SOURCE: ${{ steps.source.outcome }}
+          OUTCOME_COMPILE: ${{ steps.compile.outcome }}
+          OUTCOME_PACKAGE: ${{ steps.package.outcome }}
+        run: python3 scripts/store.py

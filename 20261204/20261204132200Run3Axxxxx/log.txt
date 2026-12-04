@@ -1,0 +1,544 @@
+Build 20261204132200Run3Axxxxx: https://github.com/wled/WLED/archive/refs/tags/v16.0.1.zip, base environment esp32dev, hacks 0
+Repo to build:
+https://github.com/wled/WLED/archive/refs/tags/v16.0.1.zip
+Environment to build:
+[env:custom_build]
+extends = env:esp32dev
+build_flags = ${env:esp32dev.build_flags} -D DATA_PINS=16
+custom_usermods = audioreactive BH1750_v2
+Hacks to apply:
+0
+Apply hack 0: Increase number of 2-pin LED busses from 1 to 4 [WLED >=0.15.x, hack to settings_leds.htm]
+  cannot apply: text not found in wled00/data/settings_leds.htm
+$ npm install
+
+added 66 packages, and audited 67 packages in 721ms
+
+14 packages are looking for funding
+  run `npm fund` for details
+
+4 vulnerabilities (3 moderate, 1 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+(exit code 0)
+$ pio run -e custom_build
+********************************************************************************
+If you like PlatformIO, please:
+- star it on GitHub > https://github.com/platformio/platformio-core
+- follow us on LinkedIn to stay up-to-date on the latest project news > https://www.linkedin.com/company/platformio/
+- try PlatformIO IDE for embedded development > https://platformio.org/platformio-ide
+********************************************************************************
+
+Processing custom_build (board: esp32dev; platform: https://github.com/tasmota/platform-espressif32/releases/download/2024.06.00/platform-espressif32.zip; framework: arduino)
+--------------------------------------------------------------------------------
+Library Manager: Installing SPI
+Verbose mode can be enabled via `-v, --verbose` option
+*** use existing my_config.h ***
+Installing node packages
+npm ci
+
+added 66 packages, and audited 67 packages in 435ms
+
+14 packages are looking for funding
+  run `npm fund` for details
+
+4 vulnerabilities (3 moderate, 1 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm run build
+
+> wled@16.0.1 build
+> node tools/cdata.js
+
+
+	  ##  ##      ##        ######    ######
+	##      ##    ##      ##        ##  ##  ##
+	##  ##  ##  ##        ######        ##  ##
+	##  ##  ##  ##        ##            ##  ##
+	  ##  ##      ######    ######    ######
+		 build script for web UI
+
+Web UI is already built
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32dev.html
+PLATFORM: Espressif 32 (2024.6.0) > Espressif ESP32 Dev Module
+HARDWARE: ESP32 240MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 2.0.18+sha.8ba0dc0 
+ - tool-esptoolpy @ 4.7.4 
+ - tool-mklittlefs @ 3.2.0 
+ - toolchain-xtensa-esp32 @ 8.4.0+2021r2-patch5
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ strict
+Found 41 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- AsyncTCP @ 3.4.7
+|-- AnimatedGIF @ 1.4.7
+|-- GifDecoder @ 1.1.0+sha.bc3af18
+|-- esp_dmx @ 3.1.1+sha.47db25d8
+|-- IRremoteESP8266 @ 2.8.2
+|-- NeoPixelBus @ 2.8.4+sha.1d7ff38
+|-- ESPAsyncWebServerWLED @ 2.4.2+sha.39b830c
+|-- AsyncMqttClient @ 0.9.0
+|-- QuickEspNow @ 0.8.1+sha.2985a4a
+|-- audioreactive
+|-- BH1750_v2
+|-- ESPmDNS @ 2.0.0
+|-- Wire @ 2.0.0
+|-- Update @ 2.0.0
+|-- ArduinoOTA @ 2.0.0
+|-- DNSServer @ 2.0.0
+|-- Ethernet @ 2.0.0
+|-- LittleFS @ 2.0.0
+|-- SPI @ 2.0.0
+|-- WiFi @ 2.0.0
+|-- NeoESP32RmtHI
+|-- ESP32 Async UDP @ 2.0.0
+|-- WebServer @ 2.0.0
+Building in release mode
+Compiling .pio/build/custom_build/lib469/audioreactive/audio_reactive.cpp.o
+Compiling .pio/build/custom_build/liba49/BH1750_v2/BH1750_v2.cpp.o
+Compiling .pio/build/custom_build/lib3c2/NeoESP32RmtHI/NeoEsp32RmtHI.S.o
+usermods/BH1750_v2/BH1750_v2.cpp:2:2: warning: #warning **** Included USERMOD_BH1750 **** [-Wcpp]
+ #warning **** Included USERMOD_BH1750 ****
+  ^~~~~~~
+Compiling .pio/build/custom_build/lib3c2/NeoESP32RmtHI/NeoEsp32RmtHIMethod.cpp.o
+Compiling .pio/build/custom_build/src/FX.cpp.o
+In file included from /home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_deprecated.h:14,
+                 from usermods/audioreactive/audio_source.h:9,
+                 from usermods/audioreactive/audio_reactive.cpp:164:
+/home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_types_deprecated.h:63:31: warning: 'adc_digi_pattern_table_t' is deprecated [-Wdeprecated-declarations]
+     adc_digi_pattern_table_t *adc1_pattern;  /*!<Pointer to pattern table for digital controller. The table size defined by `adc1_pattern_len`. */
+                               ^~~~~~~~~~~~
+In file included from /home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_deprecated.h:14,
+                 from usermods/audioreactive/audio_source.h:9,
+                 from usermods/audioreactive/audio_reactive.cpp:164:
+/home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_types_deprecated.h:39:3: note: declared here
+ } adc_digi_pattern_table_t __attribute__((deprecated));
+   ^~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_deprecated.h:14,
+                 from usermods/audioreactive/audio_source.h:9,
+                 from usermods/audioreactive/audio_reactive.cpp:164:
+/home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_types_deprecated.h:64:31: warning: 'adc_digi_pattern_table_t' is deprecated [-Wdeprecated-declarations]
+     adc_digi_pattern_table_t *adc2_pattern;  /*!<Refer to `adc1_pattern` */
+                               ^~~~~~~~~~~~
+In file included from /home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_deprecated.h:14,
+                 from usermods/audioreactive/audio_source.h:9,
+                 from usermods/audioreactive/audio_reactive.cpp:164:
+/home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_types_deprecated.h:39:3: note: declared here
+ } adc_digi_pattern_table_t __attribute__((deprecated));
+   ^~~~~~~~~~~~~~~~~~~~~~~~
+In file included from usermods/audioreactive/audio_reactive.cpp:164:
+usermods/audioreactive/audio_source.h: In member function 'virtual void I2SAdcSource::initialize(int8_t, int8_t, int8_t, int8_t)':
+usermods/audioreactive/audio_source.h:623:57: warning: 'esp_err_t adc_gpio_init(adc_unit_t, adc_channel_t)' is deprecated [-Wdeprecated-declarations]
+         adc_gpio_init(ADC_UNIT_1, adc_channel_t(channel));
+                                                         ^
+In file included from usermods/audioreactive/audio_source.h:9,
+                 from usermods/audioreactive/audio_reactive.cpp:164:
+/home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_deprecated.h:157:11: note: declared here
+ esp_err_t adc_gpio_init(adc_unit_t adc_unit, adc_channel_t channel) __attribute__((deprecated));;
+           ^~~~~~~~~~~~~
+In file included from usermods/audioreactive/audio_reactive.cpp:164:
+usermods/audioreactive/audio_source.h:623:57: warning: 'esp_err_t adc_gpio_init(adc_unit_t, adc_channel_t)' is deprecated [-Wdeprecated-declarations]
+         adc_gpio_init(ADC_UNIT_1, adc_channel_t(channel));
+                                                         ^
+In file included from usermods/audioreactive/audio_source.h:9,
+                 from usermods/audioreactive/audio_reactive.cpp:164:
+/home/runner/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/driver/include/driver/adc_deprecated.h:157:11: note: declared here
+ esp_err_t adc_gpio_init(adc_unit_t adc_unit, adc_channel_t channel) __attribute__((deprecated));;
+           ^~~~~~~~~~~~~
+Compiling .pio/build/custom_build/src/FX_2Dfcn.cpp.o
+Compiling .pio/build/custom_build/src/FX_fcn.cpp.o
+Compiling .pio/build/custom_build/src/FXparticleSystem.cpp.o
+Compiling .pio/build/custom_build/src/alexa.cpp.o
+Compiling .pio/build/custom_build/src/bus_manager.cpp.o
+Compiling .pio/build/custom_build/src/button.cpp.o
+Compiling .pio/build/custom_build/src/cfg.cpp.o
+Compiling .pio/build/custom_build/src/colors.cpp.o
+Compiling .pio/build/custom_build/src/dmx_input.cpp.o
+Compiling .pio/build/custom_build/src/dmx_output.cpp.o
+Compiling .pio/build/custom_build/src/e131.cpp.o
+Compiling .pio/build/custom_build/src/file.cpp.o
+Compiling .pio/build/custom_build/src/fontmanager.cpp.o
+Compiling .pio/build/custom_build/src/hue.cpp.o
+Compiling .pio/build/custom_build/src/image_loader.cpp.o
+In file included from .pio/libdeps/custom_build/GifDecoder/src/GifDecoder.h:114,
+                 from wled00/image_loader.cpp:5:
+.pio/libdeps/custom_build/GifDecoder/src/GifDecoder_Impl.h: In static member function 'static void GifDecoder<maxGifWidth, maxGifHeight, lzwMaxBits, useMalloc>::GIFDraw(GIFDRAW*)':
+.pio/libdeps/custom_build/GifDecoder/src/GifDecoder_Impl.h:181:9: warning: declaration of 'x' shadows a previous local [-Wshadow=compatible-local]
+     int x, iCount;
+         ^
+.pio/libdeps/custom_build/GifDecoder/src/GifDecoder_Impl.h:157:7: note: shadowed declaration is here
+   int x, y, iWidth;
+       ^
+.pio/libdeps/custom_build/GifDecoder/src/GifDecoder_Impl.h: In instantiation of 'static void GifDecoder<maxGifWidth, maxGifHeight, lzwMaxBits, useMalloc>::GIFDraw(GIFDRAW*) [with int maxGifWidth = 320; int maxGifHeight = 320; int lzwMaxBits = 12; bool useMalloc = true; GIFDRAW = gif_draw_tag]':
+.pio/libdeps/custom_build/GifDecoder/src/GifDecoder_Impl.h:304:16:   required from 'int GifDecoder<maxGifWidth, maxGifHeight, lzwMaxBits, useMalloc>::startDecoding() [with int maxGifWidth = 320; int maxGifHeight = 320; int lzwMaxBits = 12; bool useMalloc = true]'
+wled00/image_loader.cpp:170:46:   required from here
+.pio/libdeps/custom_build/GifDecoder/src/GifDecoder_Impl.h:181:9: warning: declaration of 'x' shadows a previous local [-Wshadow=compatible-local]
+     int x, iCount;
+         ^
+.pio/libdeps/custom_build/GifDecoder/src/GifDecoder_Impl.h:157:7: note: shadowed declaration is here
+   int x, y, iWidth;
+       ^
+Compiling .pio/build/custom_build/src/improv.cpp.o
+Compiling .pio/build/custom_build/src/ir.cpp.o
+Compiling .pio/build/custom_build/src/json.cpp.o
+Compiling .pio/build/custom_build/src/led.cpp.o
+Compiling .pio/build/custom_build/src/lx_parser.cpp.o
+Compiling .pio/build/custom_build/src/mqtt.cpp.o
+Compiling .pio/build/custom_build/src/net_debug.cpp.o
+Compiling .pio/build/custom_build/src/network.cpp.o
+Compiling .pio/build/custom_build/src/ntp.cpp.o
+Compiling .pio/build/custom_build/src/ota_update.cpp.o
+Compiling .pio/build/custom_build/src/overlay.cpp.o
+Compiling .pio/build/custom_build/src/palettes.cpp.o
+Compiling .pio/build/custom_build/src/pin_manager.cpp.o
+Compiling .pio/build/custom_build/src/playlist.cpp.o
+Compiling .pio/build/custom_build/src/presets.cpp.o
+Compiling .pio/build/custom_build/src/remote.cpp.o
+Compiling .pio/build/custom_build/src/set.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/dmx/ESPDMX.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/dmx/SparkFunDMX.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/e131/ESPAsyncE131.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/espalexa/EspalexaDevice.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/fastled_slim/fastled_slim.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/network/Network.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/time/DS1307RTC.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/time/DateStrings.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/time/Time.cpp.o
+Compiling .pio/build/custom_build/src/src/dependencies/timezone/Timezone.cpp.o
+Compiling .pio/build/custom_build/src/udp.cpp.o
+Compiling .pio/build/custom_build/src/um_manager.cpp.o
+Compiling .pio/build/custom_build/src/usermod.cpp.o
+Compiling .pio/build/custom_build/src/util.cpp.o
+Compiling .pio/build/custom_build/src/wled.cpp.o
+Compiling .pio/build/custom_build/src/wled_main.cpp.o
+Compiling .pio/build/custom_build/src/wled_math.cpp.o
+wled00/util.cpp:778:68: note: #pragma message: BOARD_HAS_PSRAM not defined, not using PSRAM.
+     #pragma message("BOARD_HAS_PSRAM not defined, not using PSRAM.")
+                                                                    ^
+Compiling .pio/build/custom_build/src/wled_metadata.cpp.o
+Compiling .pio/build/custom_build/src/wled_serial.cpp.o
+Compiling .pio/build/custom_build/src/wled_server.cpp.o
+Compiling .pio/build/custom_build/src/ws.cpp.o
+Compiling .pio/build/custom_build/src/xml.cpp.o
+Building .pio/build/custom_build/bootloader.bin
+esptool.py v4.7.4
+Creating esp32 image...
+Merged 1 ELF section
+Successfully created esp32 image.
+Generating partitions .pio/build/custom_build/partitions.bin
+Compiling .pio/build/custom_build/lib691/AsyncTCP/AsyncTCP.cpp.o
+Compiling .pio/build/custom_build/libb66/AnimatedGIF/AnimatedGIF.cpp.o
+Compiling .pio/build/custom_build/lib252/esp_dmx/dmx/bus_ctl.c.o
+Archiving .pio/build/custom_build/lib691/libAsyncTCP.a
+Indexing .pio/build/custom_build/lib691/libAsyncTCP.a
+Compiling .pio/build/custom_build/lib252/esp_dmx/dmx/device.c.o
+Compiling .pio/build/custom_build/lib252/esp_dmx/dmx/driver.c.o
+Compiling .pio/build/custom_build/lib252/esp_dmx/dmx/hal/gpio.c.o
+Archiving .pio/build/custom_build/libb66/libAnimatedGIF.a
+Indexing .pio/build/custom_build/libb66/libAnimatedGIF.a
+Compiling .pio/build/custom_build/lib252/esp_dmx/dmx/hal/nvs.c.o
+Compiling .pio/build/custom_build/lib252/esp_dmx/dmx/hal/timer.c.o
+Compiling .pio/build/custom_build/lib252/esp_dmx/dmx/hal/uart.c.o
+Compiling .pio/build/custom_build/lib252/esp_dmx/dmx/sniffer.c.o
+Compiling .pio/build/custom_build/lib252/esp_dmx/rdm/controller.c.o
+Compiling .pio/build/custom_build/lib252/esp_dmx/rdm/parameters.c.o
+Compiling .pio/build/custom_build/lib252/esp_dmx/rdm/responder.c.o
+Compiling .pio/build/custom_build/lib252/esp_dmx/rdm/utils.c.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/IRac.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/IRrecv.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/IRsend.cpp.o
+Archiving .pio/build/custom_build/lib252/libesp_dmx.a
+Indexing .pio/build/custom_build/lib252/libesp_dmx.a
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/IRtext.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/IRtimer.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/IRutils.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Airton.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Airwell.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Aiwa.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Amcor.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Argo.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Arris.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Bose.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Carrier.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Coolix.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Corona.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Daikin.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Delonghi.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Denon.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Dish.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Doshisha.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Ecoclim.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Electra.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_EliteScreens.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Epson.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Fujitsu.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_GICable.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_GlobalCache.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Goodweather.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Gree.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Haier.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Hitachi.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Inax.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_JVC.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Kelon.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Kelvinator.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_LG.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Lasertag.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Lego.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Lutron.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_MWM.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Magiquest.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Metz.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Midea.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_MilesTag2.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Mirage.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Mitsubishi.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_MitsubishiHeavy.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Multibrackets.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_NEC.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Neoclima.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Nikai.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Panasonic.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Pioneer.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Pronto.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_RC5_RC6.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_RCMM.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Rhoss.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Samsung.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Sanyo.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Sharp.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Sherwood.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Sony.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Symphony.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Tcl.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Technibel.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Teco.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Teknopoint.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Toshiba.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Transcold.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Trotec.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Truma.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Vestel.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Voltas.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Whirlpool.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Whynter.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Xmp.cpp.o
+Compiling .pio/build/custom_build/libf83/IRremoteESP8266/ir_Zepeal.cpp.o
+Compiling .pio/build/custom_build/lib30b/SPI/SPI.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/animations/NeoPixelAnimator.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/colors/HsbColor.cpp.o
+Archiving .pio/build/custom_build/libf83/libIRremoteESP8266.a
+Indexing .pio/build/custom_build/libf83/libIRremoteESP8266.a
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/colors/HslColor.cpp.o
+Archiving .pio/build/custom_build/lib30b/libSPI.a
+Indexing .pio/build/custom_build/lib30b/libSPI.a
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/colors/HtmlColor.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/colors/HtmlColorNameStrings.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/colors/HtmlColorNames.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/colors/HtmlColorShortNames.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/colors/NeoGammaDynamicTableMethod.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/colors/NeoGammaTableMethod.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/colors/Rgb48Color.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/colors/RgbColor.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/colors/RgbColorBase.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/colors/Rgbw64Color.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/colors/RgbwColor.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/colors/Rgbww80Color.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/colors/RgbwwColor.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/colors/RgbwwwColor.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/colors/SegmentDigit.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/methods/Esp32_i2s.c.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/methods/FractionClk.c.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/methods/NeoEsp32RmtMethod.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/methods/NeoEsp8266I2sMethodCore.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/methods/NeoEsp8266UartMethod.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/methods/NeoEspBitBangMethod.cpp.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/methods/NeoPixelAvr.c.o
+Compiling .pio/build/custom_build/lib373/NeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe/internal/methods/Rp2040/NeoRp2040PioMonoProgram.cpp.o
+Compiling .pio/build/custom_build/lib7aa/FS/FS.cpp.o
+Compiling .pio/build/custom_build/lib7aa/FS/vfs_api.cpp.o
+Compiling .pio/build/custom_build/lib620/LittleFS/LittleFS.cpp.o
+Archiving .pio/build/custom_build/lib373/libNeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe.a
+Indexing .pio/build/custom_build/lib373/libNeoPixelBus@src-0e2fbc358b58ed4d4ea24eac3c8c53fe.a
+Compiling .pio/build/custom_build/lib989/WiFi/WiFi.cpp.o
+Compiling .pio/build/custom_build/lib989/WiFi/WiFiAP.cpp.o
+Archiving .pio/build/custom_build/lib620/libLittleFS.a
+Indexing .pio/build/custom_build/lib620/libLittleFS.a
+Compiling .pio/build/custom_build/lib989/WiFi/WiFiClient.cpp.o
+Archiving .pio/build/custom_build/lib7aa/libFS.a
+Indexing .pio/build/custom_build/lib7aa/libFS.a
+Compiling .pio/build/custom_build/lib989/WiFi/WiFiGeneric.cpp.o
+Compiling .pio/build/custom_build/lib989/WiFi/WiFiMulti.cpp.o
+Compiling .pio/build/custom_build/lib989/WiFi/WiFiSTA.cpp.o
+Compiling .pio/build/custom_build/lib989/WiFi/WiFiScan.cpp.o
+Compiling .pio/build/custom_build/lib989/WiFi/WiFiServer.cpp.o
+Compiling .pio/build/custom_build/lib989/WiFi/WiFiUdp.cpp.o
+Compiling .pio/build/custom_build/libee8/ESPAsyncWebServerWLED/AsyncEventSource.cpp.o
+Compiling .pio/build/custom_build/libee8/ESPAsyncWebServerWLED/AsyncWebSocket.cpp.o
+Compiling .pio/build/custom_build/libee8/ESPAsyncWebServerWLED/ContentTypes.cpp.o
+Archiving .pio/build/custom_build/lib989/libWiFi.a
+Indexing .pio/build/custom_build/lib989/libWiFi.a
+Compiling .pio/build/custom_build/libee8/ESPAsyncWebServerWLED/DynamicBuffer.cpp.o
+Compiling .pio/build/custom_build/libee8/ESPAsyncWebServerWLED/SPIFFSEditor.cpp.o
+Compiling .pio/build/custom_build/libee8/ESPAsyncWebServerWLED/WebAuthentication.cpp.o
+Compiling .pio/build/custom_build/libee8/ESPAsyncWebServerWLED/WebHandlers.cpp.o
+Compiling .pio/build/custom_build/libee8/ESPAsyncWebServerWLED/WebRequest.cpp.o
+Compiling .pio/build/custom_build/libee8/ESPAsyncWebServerWLED/WebResponses.cpp.o
+Compiling .pio/build/custom_build/libee8/ESPAsyncWebServerWLED/WebServer.cpp.o
+Compiling .pio/build/custom_build/libd02/AsyncMqttClient/AsyncMqttClient.cpp.o
+Compiling .pio/build/custom_build/libd02/AsyncMqttClient/AsyncMqttClient/Packets/ConnAckPacket.cpp.o
+Compiling .pio/build/custom_build/libd02/AsyncMqttClient/AsyncMqttClient/Packets/Out/Connect.cpp.o
+Archiving .pio/build/custom_build/libee8/libESPAsyncWebServerWLED.a
+Indexing .pio/build/custom_build/libee8/libESPAsyncWebServerWLED.a
+Compiling .pio/build/custom_build/libd02/AsyncMqttClient/AsyncMqttClient/Packets/Out/Disconn.cpp.o
+Compiling .pio/build/custom_build/libd02/AsyncMqttClient/AsyncMqttClient/Packets/Out/OutPacket.cpp.o
+Compiling .pio/build/custom_build/libd02/AsyncMqttClient/AsyncMqttClient/Packets/Out/PingReq.cpp.o
+Compiling .pio/build/custom_build/libd02/AsyncMqttClient/AsyncMqttClient/Packets/Out/PubAck.cpp.o
+Compiling .pio/build/custom_build/libd02/AsyncMqttClient/AsyncMqttClient/Packets/Out/Publish.cpp.o
+Compiling .pio/build/custom_build/libd02/AsyncMqttClient/AsyncMqttClient/Packets/Out/Subscribe.cpp.o
+Compiling .pio/build/custom_build/libd02/AsyncMqttClient/AsyncMqttClient/Packets/Out/Unsubscribe.cpp.o
+Compiling .pio/build/custom_build/libd02/AsyncMqttClient/AsyncMqttClient/Packets/PingRespPacket.cpp.o
+Compiling .pio/build/custom_build/libd02/AsyncMqttClient/AsyncMqttClient/Packets/PubAckPacket.cpp.o
+Compiling .pio/build/custom_build/libd02/AsyncMqttClient/AsyncMqttClient/Packets/PubCompPacket.cpp.o
+Compiling .pio/build/custom_build/libd02/AsyncMqttClient/AsyncMqttClient/Packets/PubRecPacket.cpp.o
+Compiling .pio/build/custom_build/libd02/AsyncMqttClient/AsyncMqttClient/Packets/PubRelPacket.cpp.o
+Compiling .pio/build/custom_build/libd02/AsyncMqttClient/AsyncMqttClient/Packets/PublishPacket.cpp.o
+Compiling .pio/build/custom_build/libd02/AsyncMqttClient/AsyncMqttClient/Packets/SubAckPacket.cpp.o
+Compiling .pio/build/custom_build/libd02/AsyncMqttClient/AsyncMqttClient/Packets/UnsubAckPacket.cpp.o
+Compiling .pio/build/custom_build/lib988/QuickEspNow/QuickEspNow_esp32.cpp.o
+Compiling .pio/build/custom_build/lib988/QuickEspNow/QuickEspNow_esp8266.cpp.o
+Compiling .pio/build/custom_build/libab9/arduinoFFT/arduinoFFT.cpp.o
+Archiving .pio/build/custom_build/libd02/libAsyncMqttClient.a
+Indexing .pio/build/custom_build/libd02/libAsyncMqttClient.a
+Compiling .pio/build/custom_build/liba33/Wire/Wire.cpp.o
+Compiling .pio/build/custom_build/lib8e7/BH1750/BH1750.cpp.o
+Archiving .pio/build/custom_build/lib988/libQuickEspNow.a
+Indexing .pio/build/custom_build/lib988/libQuickEspNow.a
+Compiling .pio/build/custom_build/lib4b6/ESPmDNS/ESPmDNS.cpp.o
+Archiving .pio/build/custom_build/libab9/libarduinoFFT.a
+Indexing .pio/build/custom_build/libab9/libarduinoFFT.a
+Compiling .pio/build/custom_build/lib4b6/Update/HttpsOTAUpdate.cpp.o
+Archiving .pio/build/custom_build/liba33/libWire.a
+Indexing .pio/build/custom_build/liba33/libWire.a
+Compiling .pio/build/custom_build/lib4b6/Update/Updater.cpp.o
+Compiling .pio/build/custom_build/lib134/ArduinoOTA/ArduinoOTA.cpp.o
+Archiving .pio/build/custom_build/lib8e7/libBH1750.a
+Indexing .pio/build/custom_build/lib8e7/libBH1750.a
+Compiling .pio/build/custom_build/lib147/DNSServer/DNSServer.cpp.o
+Archiving .pio/build/custom_build/lib4b6/libESPmDNS.a
+Indexing .pio/build/custom_build/lib4b6/libESPmDNS.a
+Compiling .pio/build/custom_build/lib720/Ethernet/ETH.cpp.o
+Archiving .pio/build/custom_build/lib4b6/libUpdate.a
+Indexing .pio/build/custom_build/lib4b6/libUpdate.a
+Compiling .pio/build/custom_build/lib59e/AsyncUDP/AsyncUDP.cpp.o
+Archiving .pio/build/custom_build/lib147/libDNSServer.a
+Indexing .pio/build/custom_build/lib147/libDNSServer.a
+Compiling .pio/build/custom_build/lib1ce/WebServer/Parsing.cpp.o
+Archiving .pio/build/custom_build/lib134/libArduinoOTA.a
+Indexing .pio/build/custom_build/lib134/libArduinoOTA.a
+Compiling .pio/build/custom_build/lib1ce/WebServer/WebServer.cpp.o
+Archiving .pio/build/custom_build/lib720/libEthernet.a
+Indexing .pio/build/custom_build/lib720/libEthernet.a
+Compiling .pio/build/custom_build/lib1ce/WebServer/detail/mimetable.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/Esp.cpp.o
+Archiving .pio/build/custom_build/lib59e/libAsyncUDP.a
+Indexing .pio/build/custom_build/lib59e/libAsyncUDP.a
+Compiling .pio/build/custom_build/FrameworkArduino/FirmwareMSC.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/FunctionalInterrupt.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/HWCDC.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/HardwareSerial.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/IPAddress.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/IPv6Address.cpp.o
+Archiving .pio/build/custom_build/lib1ce/libWebServer.a
+Indexing .pio/build/custom_build/lib1ce/libWebServer.a
+Compiling .pio/build/custom_build/FrameworkArduino/MD5Builder.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/Print.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/Stream.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/StreamString.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/Tone.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/USB.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/USBCDC.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/USBMSC.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/WMath.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/WString.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/base64.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/cbuf.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/esp32-hal-adc.c.o
+Compiling .pio/build/custom_build/FrameworkArduino/esp32-hal-bt.c.o
+Compiling .pio/build/custom_build/FrameworkArduino/esp32-hal-cpu.c.o
+Compiling .pio/build/custom_build/FrameworkArduino/esp32-hal-dac.c.o
+Compiling .pio/build/custom_build/FrameworkArduino/esp32-hal-gpio.c.o
+Compiling .pio/build/custom_build/FrameworkArduino/esp32-hal-i2c-slave.c.o
+Compiling .pio/build/custom_build/FrameworkArduino/esp32-hal-i2c.c.o
+/home/runner/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-i2c-slave.c: In function 'i2c_slave_check_line_state':
+/home/runner/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-i2c-slave.c:547:30: warning: declaration of 'a' shadows a previous local [-Wshadow=compatible-local]
+                 for (uint8_t a=0;a<9; a++) {
+                              ^
+/home/runner/.platformio/packages/framework-arduinoespressif32/cores/esp32/esp32-hal-i2c-slave.c:541:22: note: shadowed declaration is here
+         for (uint8_t a=0; a<9; a++) {
+                      ^
+Compiling .pio/build/custom_build/FrameworkArduino/esp32-hal-ledc.c.o
+Compiling .pio/build/custom_build/FrameworkArduino/esp32-hal-matrix.c.o
+Compiling .pio/build/custom_build/FrameworkArduino/esp32-hal-misc.c.o
+Compiling .pio/build/custom_build/FrameworkArduino/esp32-hal-psram.c.o
+Compiling .pio/build/custom_build/FrameworkArduino/esp32-hal-rgb-led.c.o
+Compiling .pio/build/custom_build/FrameworkArduino/esp32-hal-rmt.c.o
+Compiling .pio/build/custom_build/FrameworkArduino/esp32-hal-sigmadelta.c.o
+Compiling .pio/build/custom_build/FrameworkArduino/esp32-hal-spi.c.o
+Compiling .pio/build/custom_build/FrameworkArduino/esp32-hal-time.c.o
+Compiling .pio/build/custom_build/FrameworkArduino/esp32-hal-timer.c.o
+Compiling .pio/build/custom_build/FrameworkArduino/esp32-hal-tinyusb.c.o
+Compiling .pio/build/custom_build/FrameworkArduino/esp32-hal-touch.c.o
+Compiling .pio/build/custom_build/FrameworkArduino/esp32-hal-uart.c.o
+Compiling .pio/build/custom_build/FrameworkArduino/firmware_msc_fat.c.o
+Compiling .pio/build/custom_build/FrameworkArduino/libb64/cdecode.c.o
+Compiling .pio/build/custom_build/FrameworkArduino/libb64/cencode.c.o
+Compiling .pio/build/custom_build/FrameworkArduino/main.cpp.o
+Compiling .pio/build/custom_build/FrameworkArduino/stdlib_noniso.c.o
+Compiling .pio/build/custom_build/FrameworkArduino/wiring_pulse.c.o
+Compiling .pio/build/custom_build/FrameworkArduino/wiring_shift.c.o
+Archiving .pio/build/custom_build/libFrameworkArduino.a
+Indexing .pio/build/custom_build/libFrameworkArduino.a
+Linking .pio/build/custom_build/firmware.elf
+Checking linked optional modules (usermods) in map file
+INFO: 2 libraries linked as WLED optional/user modules
+INFO: 2 usermod object entries
+INFO: Checking for usermod compilation units...
+Retrieving maximum program size .pio/build/custom_build/firmware.elf
+Checking size .pio/build/custom_build/firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [==        ]  24.9% (used 81584 bytes from 327680 bytes)
+Flash: [========  ]  82.9% (used 1303137 bytes from 1572864 bytes)
+Building .pio/build/custom_build/firmware.bin with action:
+  "$PYTHONEXE" "$OBJCOPY" --chip esp32 elf2image --flash_mode ${__get_board_flash_mode(__env__)} --flash_freq ${__get_board_f_image(__env__)} --flash_size 4MB --elf-sha256-offset 0xb0 -o $TARGET $SOURCES
+Building .pio/build/custom_build/firmware.bin
+esptool.py v4.7.4
+Creating esp32 image...
+Merged 27 ELF sections
+Successfully created esp32 image.
+bin_rename_copy([".pio/build/custom_build/firmware.bin"], [".pio/build/custom_build/firmware.elf"])
+Copying .pio/build/custom_build/firmware.bin to build_output/release/WLED_16.0.1_ESP32.bin
+Found linker mapfile /home/runner/work/compile-v2-test/compile-v2-test/src/WLED-16.0.1/.pio/build/custom_build/firmware.map
+========================= [SUCCESS] Took 46.30 seconds =========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+custom_build   SUCCESS   00:00:46.304
+========================= 1 succeeded in 00:00:46.304 =========================
+(exit code 0)
+Package: ESP32, 4 MB dio, 4 parts

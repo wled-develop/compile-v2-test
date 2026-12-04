@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "ok": false,
+  "ident": "20261204131603TestDcasex",
+  "date": "20261204",
+  "env": "esp32_4MB_S",
+  "repo_url": "https://github.com/MoonModules/WLED-MM/archive/refs/heads/mdev.zip",
+  "hacks": [],
+  "steps": {
+    "source": "success",
+    "compile": "success",
+    "package": "failure"
+  },
+  "files": [
+    "log.txt",
+    "pio-config.json"
+  ],
+  "finished_at": "2026-12-04T13:19:03Z"
+}

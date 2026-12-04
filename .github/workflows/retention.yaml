@@ -1,0 +1,50 @@
+# Retention of build results: 30 days (owner decision 2026-12-04, privacy text of the compiler).
+# Daily: result folders older than 30 days leave the current tree. Weekly (Sunday) or by hand: the history of
+# main is compacted to one commit, so removed results are not reachable through old commits either and the
+# repository stops growing; skipped while any build is queued or running (see scripts/retention.py).
+# Replaces the manual "Cleanup old directories" (cleanup.yaml), which only removed folders from the tree.
+name: Retention (30 days)
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+    inputs:
+      compact:
+        description: 'also compact the history now'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: retention
+  cancel-in-progress: false
+
+jobs:
+  retention:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      COMPACT_NOW: ${{ inputs.compact }}
+    steps:
+      - name: Prepare
+        uses: actions/checkout@v6
+        with:
+          sparse-checkout: scripts
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Remove results older than 30 days
+        run: python3 scripts/retention.py remove --days 30
+
+      - name: Compact history
+        run: |
+          if [ "$COMPACT_NOW" = "true" ] || [ "$(date -u +%u)" = "7" ]; then
+            python3 scripts/retention.py compact
+          else
+            echo "history is compacted on Sundays"
+          fi

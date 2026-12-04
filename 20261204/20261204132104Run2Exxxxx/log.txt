@@ -1,0 +1,1 @@
+Build 20261204132104Run2Exxxxx: https://github.com/wled/WLED/archive/refs/tags/v16.0.1.zip, base environment nodemcuv2, hacks -

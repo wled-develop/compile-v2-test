@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "source": "pio",
+  "env": "custom_build",
+  "release_name": "ESP32",
+  "product_name": null,
+  "version": "0.15.3",
+  "repo": null,
+  "branch": null,
+  "tag": "v0.15.3",
+  "commit": null,
+  "built_at": "2026-12-04T13:24:49Z",
+  "chip": "ESP32",
+  "flash": {
+    "size_mb": 4,
+    "min_mb": 4.0,
+    "mode": "dout",
+    "freq": "40m"
+  },
+  "idf": null,
+  "psram": false,
+  "features": [
+    "audioreactive"
+  ],
+  "app_offset": 65536,
+  "parts": [
+    {
+      "role": "bootloader",
+      "file": "bootloader.bin",
+      "offset": 4096,
+      "size": 17760,
+      "sha256": "66f1b0d3c8f310ca322e0539df6e16cef1a941ffd036f822d63139a16ecfd015"
+    },
+    {
+      "role": "partitions",
+      "file": "partitions.bin",
+      "offset": 32768,
+      "size": 3072,
+      "sha256": "ab7a19ebb0ea19e684687802f2d8f199225a270c6b7dd72d73e8a8876f382e73"
+    },
+    {
+      "role": "boot_app0",
+      "file": "boot_app0.bin",
+      "offset": 57344,
+      "size": 8192,
+      "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+    },
+    {
+      "role": "app",
+      "file": "wled.bin",
+      "offset": 65536,
+      "size": 1374032,
+      "sha256": "a9542ec5a559580b9d3770e960482cc09c4480ec9a1f892b1cff138764ec3c9d"
+    }
+  ]
+}
